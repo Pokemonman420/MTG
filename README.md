@@ -1,3 +1,65 @@
+# MTG Collection Manager 5.0
+
+## Installation auf GitHub Pages
+ZIP entpacken, alle Dateien im Stammverzeichnis des Repositories MTG ersetzen
+(Ordner tests ist optional, enthält keine Nutzerdaten). Änderungen committen,
+GitHub Pages ausrollen lassen, Seite neu laden. Bei weiterhin alter Version
+einmal hart neu laden; ggf. PWA schließen und erneut öffnen. Der Service Worker
+nutzt einen neuen Cache (mtg-shell-v50). OAuth-Web-Client-ID bleibt wie bisher
+lokal gespeichert. Kein Zugriffstoken wird dauerhaft gespeichert.
+Die private zentrale Google-Sheets-Datei bleibt dieselbe: beim Öffnen
+„Google verbinden“ auswählen. Es werden keine Karten beim Aktualisieren
+des Codes importiert und keine bestehenden Sheets allein durch die Installation
+umgeschrieben.
+
+## Änderungen
+- Desktop: feste Navigation mit Icons, einklappbare Symbolleiste. Mobil:
+  Schublade mit Klick außerhalb, Escape, Schnellnavigation unten.
+- Startseite: Schnellaktionen oben, Kennzahlen, letzte Decks/Erfassungen/Produkte,
+  danach Bestandsauswertung. Ohne geladenen Bestand werden keine Nullwerte behauptet.
+- Sammlung: Filter, Varianten-/Namensgruppierung, Liste/Raster, Mengenänderung,
+  Auswahl mehrerer Karten, freie/reservierte Karten, Regeltext und Preisdetails.
+- Deckverwaltung: getrennte Übersicht, geführte Erstellung, fünf Registerkarten,
+  feste Aktionen, Kartenpicker, Tausch, Sideboard, Vergleich, Reservierung,
+  lokale Sicherung, zentrale Speicherung mit Namens-/Änderungskonfliktprüfung.
+- Produkte: MTGJSON DeckList und Deckdateien, Scryfall-Abgleich in Gruppen,
+  vollständige feste Decklisten, Vorschau, Duplicate-Warnung, Originaldeck,
+  optionales Verpackungsbild (wenn vorhanden), Kartenbild als ausgewiesene
+  Alternative. Bei unklarer Druckvariante oder Menge erfolgt kein Import.
+  Unbekannte Foil-Informationen bleiben ausdrücklich ungeklärt.
+- Spieltest: Bibliothek, Hand, Länder, Kreaturen, weitere Permanents, Stapel,
+  Kommandozone, Friedhof, Exil; Lebenspunkte 20/40, Commander-Steuer, Mulligans,
+  Landdrop, manuelle Mana-/Token-/Markenverwaltung, Phasen, Rückgängig,
+  Starthand- und Landdrop-Statistik. Kein vollständiger Regelautomat.
+- Fotoerfassung: mehrere Fotos, experimentelles OCR oder manueller
+  ChatGPT-Workflow, gemeinsame Bestätigung und Angaben, Bestandsvorschau,
+  Warnung vor bereits erfassten identischen Mengen und Varianten.
+- Kostenlose lokale Deckheuristik, kein KI-API-Schlüssel. Öffentliche
+  Kartendaten werden zeitlich begrenzt im Browser zwischengespeichert.
+  Keine Preisgeschichte.
+
+## Prüfung
+Mit Node.js: node tests/verify.cjs. Syntax aller Skripte geprüft.
+Tests für Spielzustand, Mulligans, Mana, Reservierungen, Konflikte,
+Produktdaten, alle zentralen HTML-Renderpfade und die Schreibadapter
+mit einem vollständig simulierten Google Sheets durchgeführt.
+Echte Browser- und Google-OAuth-Tests sind nach dem Upload noch erforderlich.
+Keine Änderung des Live-Bestands vorgenommen.
+
+## Grenzen
+Google Sheets bietet keine echte atomare Compare-and-Swap-Sperre für zwei
+gleichzeitige Schreiber. Vor dem Speichern wird der aktuelle Zustand geprüft,
+danach erneut gelesen; bei unklarem Ergebnis zuerst synchronisieren.
+Darstellung nicht in einem echten Desktop-/Mobile-Browser gerendert.
+MTGJSON/Scryfall sind externe Quellen, können ausfallen oder Angaben
+nicht liefern. Bilder für Produktverpackungen sind nicht garantiert.
+Format-/Deckanalyse ist heuristisch; Sonderregeln (Partner, Relentless Rats,
+alternative Kosten, komplexe Trigger usw.) manuell prüfen.
+Die Fotoerkennung ist ohne KI-API nicht gleichwertig zur ChatGPT-Bilderkennung.
+
+---
+
+# Ältere Versionsnotizen (historisch)
 # Version 4.6
 Gemeinsame Dialoge: X, Escape, feststehende Aktionen und Rückfrage bei geänderten Formularwerten.
 

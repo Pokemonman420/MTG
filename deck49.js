@@ -76,7 +76,7 @@ recommend3=async function(){
   try{
     if(Object.keys(deck).length&&!await dialog4('Neuer Entwurf','<p>Aktuellen Entwurf ersetzen? Gespeicherte Decks bleiben unverändert.</p>'))return;
     status('Aktuellen Kartenbestand laden und Synergien analysieren …');
-    await reloadCards();
+    await refreshInventory50();
     if(size===100){
       const c=cards.find(c=>String(c.v[0]).toLowerCase()===commander.toLowerCase()&&Number(c.v[1])>0);
       if(!c)throw Error('Commander fehlt im aktuellen Kartenbestand.');
@@ -86,11 +86,11 @@ recommend3=async function(){
       if(!Array.isArray(d.color_identity))throw Error('Farbidentität des Commanders konnte nicht geprüft werden.');
       colors=d.color_identity;
     }
-    const result=DeckEngine49.build(cards,basics43,{size,colors,autoColors:!forceColorless,strategy,focus,commander:size===100?commander:''});
+    const result=DeckEngine49.build(candidates50(),basics43,{size,colors,autoColors:!forceColorless,strategy,focus,commander:size===100?commander:''});
     if(page!=='Empfehlung')return;
     if(method48!==method||Number($('#size').value)!==size||$('#strategy').value!==strategy||$('#commander').value.trim()!==commander||(method==='center'&&$('#focus4').value.trim()!==focus)||JSON.stringify([...document.querySelectorAll('[name=recColor]:checked')].map(x=>x.value))!==JSON.stringify(selected)){status('Deine Angaben wurden während der Berechnung verändert. Starte die Empfehlung erneut.');return}
     deck=Object.fromEntries(result.entries.map(([c,n])=>[c.row,n]));side4={};format3=size;commander3=result.commander;strategy3=result.strategy;
-    activeDeck4='';draftName48='';lastActive48='';anchor49=result.focus;workspace48='edit';tab48='Übersicht';page='Decks';
+    activeDeck4='';draftName48='';lastActive48='';reserve50=false;opened50=null;missing50=[];baseline50='';format50=size===100?'Commander':($('#formatChoice50')?.value||'Casual');anchor49=result.focus;workspace48='edit';tab48='Übersicht';page='Decks';
     render();window.scrollTo(0,0);
     status('Entwurf: '+result.count+'/'+size+' · '+labelStrategy49(result.strategy)+' · '+(result.colors.map(c=>manaName49[c]).join(' / ')||'Farblos')+(result.missing?' · '+result.missing+' Karten fehlen im geeigneten Bestand.':'')+(result.excludedUnknown?' · '+result.excludedUnknown+' Varianten mit ungeklärter Farbidentität nicht berücksichtigt.':'')+' · Noch nicht gespeichert.');
   }catch(err){status(err.message)}finally{busy49=false;if($('#recommend'))$('#recommend').disabled=false}
@@ -101,9 +101,9 @@ document.addEventListener('click',async e=>{
   suggesting49=true;b.disabled=true;
   try{
     const box=$('#suggestOutput49');box.textContent='Bestand wird aktuell geladen …';
-    await reloadCards();
+    await refreshInventory50();
     if(page!=='Decks'||workspace48!=='edit')return;
-    const suggestions=DeckEngine49.suggestions(cards,entries49(deck),entries49(side4),format3,strategy3,commander3,anchorName49());
+    const suggestions=DeckEngine49.suggestions(candidates50(activeDeck4),entries49(deck),entries49(side4),format3,strategy3,commander3,anchorName49());
     render();
     const target=$('#suggestOutput49');if(!target)return;
     target.innerHTML=suggestions.length?`<p><strong>Verfügbare Kandidaten</strong> – füge eine Karte über „Karte hinzufügen“ hinzu und entferne bei Bedarf eine andere. Es wird nichts automatisch verändert.</p>${suggestions.map(s=>`<article><strong>${esc(s.name)}</strong> · bis zu ${s.count} weitere Kopie(n)<small>${esc(s.reasons.join(' · '))}</small></article>`).join('')}`:'<p>Keine klar passenden zusätzlichen Kandidaten im aktuell geladenen Bestand erkannt.</p>';
