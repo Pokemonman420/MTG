@@ -8,3 +8,6 @@ Alle Dateien im GitHub-Pages-Ordner ersetzen. Google-Client-ID bleibt gleich. OC
 
 ## 3.1
 Hamburger-Menü, mobiles Layout, Sammelerfassung mit mehreren Fotos und manuell eingestelltem Raster (Zeilen/Spalten), manueller Drehung und OCR des oberen Zellbereichs. Karten möglichst eng und gleichmäßig ausrichten. Keine automatische Objekterkennung. ChatGPT-Listenimport als Alternative. Treffer einzeln bestätigen; Druck, Sprache und Foil prüfen. Sammelschreibvorgang über Sheets batchUpdate mit Protokoll, anschließende Bestandskontrolle. Keine parallelen Bestandsänderungen während des Imports. Anmeldung unverändert. Browser-/OAuth-/OCR-Livetests stehen aus.
+
+## 3.2 – Geführte Fotoerfassung
+ChatGPT-Prompt und Öffnen von ChatGPT in einem Schritt; Fotos müssen dort separat hochgeladen werden. Antwort in Schritt 2 einfügen, Druckvarianten prüfen und in Schritt 3 bestätigen. Lokale Raster-OCR bleibt optional und experimentell. Keine direkte ChatGPT-Bilderkennung in der App, keine neuen Zugangsdaten. Mehrere Fotos können nacheinander hinzugefügt werden.
