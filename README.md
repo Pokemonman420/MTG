@@ -29,3 +29,6 @@ Basisländer (inkl. Wastes) virtuell unbegrenzt; keine Änderung der Sammlung. K
 
 ## 4.4
 Beschriftete Produktvorschau, Kartenbilder und optionales Produktbild per HTTPS-Adresse. MTGJSON liefert nicht zwingend Verpackungsbilder.
+
+## 4.5
+Dauerhafte Filterbeschriftungen, responsive Filteranordnung, Filter zurücksetzen, aktualisierte Asset-Versionen.
