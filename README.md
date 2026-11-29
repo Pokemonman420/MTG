@@ -35,3 +35,6 @@ Beschriftete Produktvorschau, Kartenbilder und optionales Produktbild per HTTPS-
 
 ## 4.5
 Dauerhafte Filterbeschriftungen, responsive Filteranordnung, Filter zurücksetzen, aktualisierte Asset-Versionen.
+
+## 4.7
+Zentrale Deckübersicht mit Synchronisierung nach Anmeldung und Produktimport. Fehlende Produktdecks lassen sich ohne erneute Bestandsbuchung anlegen. Lokale Entwürfe können geöffnet und über „Deck in Drive speichern“ übertragen werden. Keine automatische Überschreibung lokaler Entwürfe. Live-Schreibtest ausstehend.
