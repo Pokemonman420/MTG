@@ -14,3 +14,6 @@ ChatGPT-Prompt und Öffnen von ChatGPT in einem Schritt; Fotos müssen dort sepa
 
 ## 3.3
 Preis/Bild-Details sind per erneutem Klick einklappbar; geladene Details bleiben bis zum Neurendern zwischengespeichert. Englischer Oracle-Regeltext statt deutscher Fähigkeitserklärungen, mit beiden Kartenseiten. Cache-Version aktualisiert. Kein Live-Browsertest.
+
+## 4.0 – Entwicklungsstand
+Upgrade auf 3.3, keine neue API oder dauerhafte Anmeldung. Neue Sammlungssicht, Filter, Dialoge, atomare Deck-/Bestands-/Wunschlisten-Schreibvorgänge, Varianten-Schlüssel, Sideboard, Vergleich, Scan-Vorschau, Wiederholungswarnung, Runden und Starthandstatistik. Decklisten erhalten Spalte E (Varianten-ID). Vor Installation Google Sheet sichern. Alte Decklisten ohne Varianten-ID werden nach Name zugeordnet. Gleichzeitige externe Änderungen sind nicht transaktionssicher; nur ein Gerät gleichzeitig schreiben lassen. Die lokale Legalitätsprüfung ist eine Basisprüfung; Scryfall-Prüfung bleibt manuell. Reservierungen sind ein Vergleich, keine globale Sperre. OCR bleibt rasterbasiert. Wiederholungswarnung vergleicht Kartenlisten, nicht Fotodateien. Nicht alle alten Browserdialoge wurden ersetzt. Keine vollständige Mana-Simulation. Tests: JS-Syntax und zwei statistische Grenzfälle; kein Live-Browser-/Google-Schreibtest.
