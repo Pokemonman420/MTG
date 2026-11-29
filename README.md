@@ -26,3 +26,6 @@ Sammlung: Überschrift Filter und Sortierung, eindeutige Filterbezeichnungen, Ed
 
 ## 4.3
 Basisländer (inkl. Wastes) virtuell unbegrenzt; keine Änderung der Sammlung. Konservative Manabasis: nur eindeutig vorteilhafte, ungetappt verfügbare Mehrfarbenländer ohne erkannte Zusatzkosten automatisch. Keine vollständige Regelanalyse.
+
+## 4.4
+Beschriftete Produktvorschau, Kartenbilder und optionales Produktbild per HTTPS-Adresse. MTGJSON liefert nicht zwingend Verpackungsbilder.
