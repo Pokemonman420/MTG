@@ -13,7 +13,7 @@ function candidates50(exclude=''){const r=reservations50(exclude);return cards.m
 function usedName50(c){let k=norm50(c.v[0]);return [...entriesOf50(deck),...entriesOf50(side4)].filter(([x])=>norm50(x.v[0])===k).reduce((s,[,n])=>s+n,0)}
 function canAdd50(c,qty=1,r=reservations50(activeDeck4)){if(!c||!Number.isSafeInteger(qty)||qty<1)return false;if(free43(c))return true;return free50(c,activeDeck4,r)>=(deck[c.row]||0)+(side4[c.row]||0)+qty&&usedName50(c)+qty<=(format3===100?1:4)}
 function add50(row,qty=1,r=reservations50(activeDeck4)){const c=deckCard43(row);if(!canAdd50(c,qty,r))throw Error('Nicht genug freie Exemplare oder Kopienlimit erreicht.');deck[row]=(deck[row]||0)+qty}
-add=function(row){try{add50(row);status(deckCard43(row).v[0]+' zum Deck hinzugefügt.')}catch(e){status(e.message)}};
+add=function(row){try{add50(row);status(deckCard43(row).v[0]+' zum Deck hinzugefügt.','success')}catch(e){status(e.message)}};
 reloadCards=async function(){
  const snap=obj=>Object.entries(obj).map(([r,n])=>{let c=deckCard43(r);return c?[c,n]:null}).filter(Boolean);
  const oldMain=snap(deck),oldSide=snap(side4);let response=await api(range("'Sammlung'!A1:R"));
@@ -26,7 +26,7 @@ productDeck47=function(r){const entries=Core50.parseProduct(r).filter(x=>x.zone!
 async function readCentral50(){const [[meta,lines],products]=await Promise.all([cloudRows4(),records50()]);central50={meta,lines,products};library47=libraryModel47(meta,lines,products);error47='';return central50}
 async function refreshInventory50(){await reloadCards();await readCentral50()}
 refresh47=async function(){if(loading47)return;loading47=true;error47='';paint47();try{await readCentral50()}catch(e){error47=e.message}finally{loading47=false;paint47();if(typeof refreshBadges50==='function')refreshBadges50()}};
-load=async function(){try{await refreshInventory50();try{let r=await api(range("'Erfassungsprotokoll'!A:J"));recent50=(r.values||[]).slice(1).slice(-5).reverse()}catch{}status('Live-Bestand synchronisiert: '+total4()+' Karten');render()}catch(e){loaded50=false;status(e.message);if(typeof syncBadge50==='function')syncBadge50();throw e}};
+load=async function(){try{await refreshInventory50();try{let r=await api(range("'Erfassungsprotokoll'!A:J"));recent50=(r.values||[]).slice(1).slice(-5).reverse()}catch{}status('Live-Bestand synchronisiert: '+total4()+' Karten','success');render()}catch(e){loaded50=false;status(e.message);if(typeof syncBadge50==='function')syncBadge50();throw e}};
 async function records50(){let m=await sheets4();if(!m.Produkte)return [];return ((await api(range("'Produkte'!A:Z"))).values||[]).slice(1).filter(r=>r[0])}
 records41=records50;
 function deckRevision50(name,meta,lines){return Core50.signature([...meta.slice(1).filter(r=>norm50(r[0])===norm50(name)),...lines.slice(1).filter(r=>norm50(r[0])===norm50(name))])}
@@ -36,7 +36,7 @@ async function openDeck50(name,{copy=false,skipConfirm=false}={}){
  if(!skipConfirm&&!await confirmReplace50())return false;await refreshInventory50();
  const meta=central50.meta.slice(1).filter(r=>norm50(r[0])===norm50(name));if(meta.length!==1)throw Error('Deck nicht eindeutig gefunden.');
  let m=meta[0],r=resolveRows50(central50.lines.slice(1).filter(x=>norm50(x[0])===norm50(name)));
- deck=r.main;side4=r.side;missing50=r.missing;format3=Number(m[2])||60;format50=String(m[1]||'Casual');commander3=m[5]||'';strategy3=m[4]||'Automatisch';anchor49=m[8]||'';reserve50=copy?false:reservations50().reserved.has(norm50(m[0]));activeDeck4=copy?'':m[0];lastActive48=activeDeck4;draftName48=m[0]+(copy?' – Kopie':'');opened50=copy?null:deckRevision50(name,central50.meta,central50.lines);workspace48='edit';tab48='Übersicht';page='Decks';baseline50=copy?'':stateSignature50();render();status(missing50.length?'Fehlende Varianten: '+missing50.length+' – zentrale Liste unverändert.':copy?'Kopie als ungespeicherter Entwurf.':'Deck aus Google Sheets geladen.');return true
+ deck=r.main;side4=r.side;missing50=r.missing;format3=Number(m[2])||60;format50=String(m[1]||'Casual');commander3=m[5]||'';strategy3=m[4]||'Automatisch';anchor49=m[8]||'';reserve50=copy?false:reservations50().reserved.has(norm50(m[0]));activeDeck4=copy?'':m[0];lastActive48=activeDeck4;draftName48=m[0]+(copy?' – Kopie':'');opened50=copy?null:deckRevision50(name,central50.meta,central50.lines);workspace48='edit';tab48='Übersicht';page='Decks';baseline50=copy?'':stateSignature50();render();status(missing50.length?'Fehlende Varianten: '+missing50.length+' – zentrale Liste unverändert.':copy?'Kopie als ungespeicherter Entwurf.':'Deck aus Google Sheets geladen.',missing50.length?'info':'success');return true
 }
 openNamed47=async name=>openDeck50(name);
 async function saveDeck50(remove=false){
@@ -57,7 +57,7 @@ async function saveDeck50(remove=false){
  await readCentral50();const actual=central50.lines.slice(1).filter(x=>norm50(x[0])===norm50(name));
  if(Core50.signature(actual.map(x=>x.slice(0,5)))!==Core50.signature(rows)||(!remove&&!central50.meta.slice(1).some(x=>norm50(x[0])===norm50(name)))||(remove&&central50.meta.slice(1).some(x=>norm50(x[0])===norm50(name))))throw Error('Speicherung nicht eindeutig bestätigt. Bitte synchronisieren.');
  if(remove){resetDraft50();workspace48='library'}else{activeDeck4=name;draftName48=name;lastActive48=name;opened50=deckRevision50(name,central50.meta,central50.lines);baseline50=stateSignature50()}
- status(remove?'Decklöschung bestätigt, Sammlung unverändert.':'Deck in Google Sheets gespeichert und erneut geprüft.');render()
+ status(remove?'Decklöschung bestätigt, Sammlung unverändert.':'Deck in Google Sheets gespeichert und erneut geprüft.','success');render()
  }finally{writeBusy50=false}
 }
 saveDeck4=saveDeck50;saveCloud3=()=>saveDeck50(false);
@@ -69,11 +69,11 @@ async function changeQuantity50(c,desired){
  const now=matches[0],reserved=reservations50().assigned[original]||0;if(desired<reserved)throw Error(reserved+' Exemplare sind in Decks reserviert. Reservierung zuerst lösen.');
  const m=await sheets4(),total=total4();await api(':batchUpdate','POST',{requests:[{updateCells:{start:{sheetId:m.Sammlung.sheetId,rowIndex:now.row-1,columnIndex:1},rows:[{values:cells4([desired])}],fields:'userEnteredValue'}},append41(m.Erfassungsprotokoll.sheetId,[[new Date().toISOString(),'App',now.v[0],...now.v.slice(2,6),desired-before,'Korrektur','V5']])]});
  await reloadCards();if(cards.filter(x=>key4(x)===original).length!==1||Number(cards.find(x=>key4(x)===original).v[1])!==desired||total4()!==total+desired-before)throw Error('Bestandsänderung nicht eindeutig bestätigt. Bitte nicht blind wiederholen.');
- status('Bestand bestätigt: '+now.v[0]+' × '+desired+' · Gesamt '+total4());render()
+ status('Bestand bestätigt: '+now.v[0]+' × '+desired+' · Gesamt '+total4(),'success');render()
  }finally{writeBusy50=false}}
 editQty=async row=>{const c=deckCard43(row);if(!c||c.virtual)return;let v=await dialog4('Bestand ändern','<p>'+esc(c.v[0])+'</p><label>Physische Exemplare<input name="qty" type="number" min="0" step="1" required value="'+count50(c.v[1])+'"></label>');if(v)await changeQuantity50(c,Number(v.qty))};
 async function importText50(text){if(token)await refreshInventory50();let next={},missing=[],names={},r=reservations50(activeDeck4);for(const line of text.split(/\r?\n/)){if(!line.trim())continue;const m=line.trim().match(/^(\d+)\s+(.+)$/);if(!m||!Number.isSafeInteger(Number(m[1]))||Number(m[1])<1||Number(m[1])>1000){missing.push(line);continue}let n=Number(m[1]),name=norm50(m[2]);for(const c of candidates43(m[2])){let take=Math.min(n,Math.max(0,free50(c,activeDeck4,r)-(next[c.row]||0)-(side4[c.row]||0)),free43(c)?Infinity:Math.max(0,(format3===100?1:4)-(names[name]||0)));if(take){next[c.row]=(next[c.row]||0)+take;names[name]=(names[name]||0)+take;n-=take}if(!n)break}if(n)missing.push(n+' '+m[2])}return {next,missing}}
-importDeck=async()=>{let v=await dialog4('Deckliste importieren','<label>Eine Karte je Zeile, z. B. 20 Plains<textarea name="list" rows="10" required></textarea></label>');if(!v)return;let r=await importText50(v.list);if(Object.keys(deck).length&&!await dialog4('Entwurf ersetzen','<p>Die bisherige Kartenliste wird durch den Import ersetzt.</p>'))return;deck=r.next;side4={};missing50=[];workspace48='edit';tab48='Karten';page='Decks';render();status(r.missing.length?'Nicht verfügbar: '+r.missing.join(', '):'Deckliste übernommen – noch nicht gespeichert.')};
+importDeck=async()=>{let v=await dialog4('Deckliste importieren','<label>Eine Karte je Zeile, z. B. 20 Plains<textarea name="list" rows="10" required></textarea></label>');if(!v)return;let r=await importText50(v.list);if(Object.keys(deck).length&&!await dialog4('Entwurf ersetzen','<p>Die bisherige Kartenliste wird durch den Import ersetzt.</p>'))return;deck=r.next;side4={};missing50=[];workspace48='edit';tab48='Karten';page='Decks';render();status(r.missing.length?'Nicht verfügbar: '+r.missing.join(', '):'Deckliste übernommen – noch nicht gespeichert.',r.missing.length?'info':'success')};
 function exactIdentifier50(c){return c?.v?.[2]&&c.v[3]?{set:String(c.v[2]).toLowerCase(),collector_number:String(c.v[3])}:null}
 const dataCache50=new Map();let publicQueue50=Promise.resolve();
 try{for(const [k,v] of JSON.parse(localStorage.getItem('mtgPublicCards50')||'[]'))if(Date.now()-v.time<3600000)dataCache50.set(k,v)}catch{}
@@ -84,7 +84,7 @@ async function publicCards50(ids){const unique=new Map(ids.filter(Boolean).map(i
  return out
 }
 async function exactValue50(list){const ids=list.map(c=>exactIdentifier50(c)).filter(Boolean);let data=await publicCards50(ids),total=0,known=0,unknown=0;for(const c of list){let id=exactIdentifier50(c),d=id?data.get(JSON.stringify(id)):null,n=count50(c.v[1]),f=String(c.v[5]||'').toLowerCase();let p=d&&norm50(d.name)===norm50(c.v[0])?(/^(ja|yes|foil)$/.test(f)?d.prices?.eur_foil:/^(nein|no|nonfoil)$/.test(f)?d.prices?.eur:null):null;if(p!=null&&Number.isFinite(Number(p))){total+=Number(p)*n;known+=n}else unknown+=n}return {total,known,unknown}}
-value3=async()=>{await reloadCards();status('Eindeutige Druckvarianten werden abgeglichen …');knownValue50=await exactValue50(cards);const el=$('#priceResult');if(el)el.textContent='Bestätigter Teilwert: '+knownValue50.total.toFixed(2)+' € · '+knownValue50.unknown+' Exemplare ohne eindeutigen Preis.';status('Preisabgleich abgeschlossen. Keine Preis-Historie gespeichert.')};
+value3=async()=>{await reloadCards();status('Eindeutige Druckvarianten werden abgeglichen …');knownValue50=await exactValue50(cards);const el=$('#priceResult');if(el)el.textContent='Bestätigter Teilwert: '+knownValue50.total.toFixed(2)+' € · '+knownValue50.unknown+' Exemplare ohne eindeutigen Preis.';status('Preisabgleich abgeschlossen. Keine Preis-Historie gespeichert.','success')};
 
 /* Repeated scan batches: fingerprint only the verified variants and amounts. */
 commitScans=async function(){
@@ -101,5 +101,5 @@ commitScans=async function(){
  await api(':batchUpdate','POST',{requests});batch=batch.filter(x=>!selected.includes(x));
  await reloadCards();let check=(await api(range("'Erfassungsprotokoll'!A:J"))).values||[];
  if(total4()!==before+added||[...expected].some(([k,n])=>cards.filter(c=>key4(c)===k).length!==1||count50(cards.find(c=>key4(c)===k)?.v[1])!==n)||!check.some(r=>r[9]===mark))throw Error('Import nicht eindeutig verifiziert – nicht erneut importieren.');
- drawBatch();status(added+' Karten bestätigt · Gesamtbestand '+total4()+' · Protokoll ergänzt.');
+ drawBatch();status(added+' Karten bestätigt · Gesamtbestand '+total4()+' · Protokoll ergänzt.','success');
 }

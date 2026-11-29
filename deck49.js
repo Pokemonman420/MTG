@@ -107,7 +107,7 @@ document.addEventListener('click',async e=>{
     render();
     const target=$('#suggestOutput49');if(!target)return;
     target.innerHTML=suggestions.length?`<p><strong>Verfügbare Kandidaten</strong> – füge eine Karte über „Karte hinzufügen“ hinzu und entferne bei Bedarf eine andere. Es wird nichts automatisch verändert.</p>${suggestions.map(s=>`<article><strong>${esc(s.name)}</strong> · bis zu ${s.count} weitere Kopie(n)<small>${esc(s.reasons.join(' · '))}</small></article>`).join('')}`:'<p>Keine klar passenden zusätzlichen Kandidaten im aktuell geladenen Bestand erkannt.</p>';
-    status('Verbesserungsvorschläge aus dem aktuellen Bestand berechnet – keine Änderungen gespeichert.');
+    status('Verbesserungsvorschläge aus dem aktuellen Bestand berechnet – keine Änderungen gespeichert.','success');
   }catch(err){if($('#suggestOutput49'))$('#suggestOutput49').textContent=err.message;status(err.message)}finally{suggesting49=false;if($('#suggest49'))$('#suggest49').disabled=false}
 });
 render();

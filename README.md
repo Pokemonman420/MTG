@@ -1,3 +1,17 @@
+# MTG Collection Manager 5.1
+
+Wartungsupdate auf Basis der live getesteten Version 5.0.
+
+- **Kartenerfassung:** Nur eine gemeinsame Bestätigung eindeutiger Treffer sowie ein Button „Bestandsvorschau & Import“. Die Vorschau zeigt Gesamtzahlen und aufklappbare Einzelvarianten, bevor der Import bestätigt wird. Bestehende Doppelimport- und Konfliktprüfungen bleiben erhalten.
+- **Deckbuilder:** Kürzere Bildbeschriftungen, zugänglicher Hinweis auf Beispieldrucke, angepasste Bildspalte. Kompakter fixierter Kopf mit Deckname, Speicherstatus, Kartenauswahl, aufklappbaren Aktionen, Speichern und fünf Tabs. Auf kleinen Displays zusätzlich verkürzte Tasten; die Warnungen stehen unter dem fixierten Bereich.
+- **Statusmeldungen:** Erfolgreiche Aktionen schließen ihre Meldung nach 4,5 Sekunden. Warnungen, Fortschritt und Fehlermeldungen bleiben bis zum Schließen oder bis zur nächsten Meldung sichtbar. Neue Meldungen können nicht von einem älteren Timer gelöscht werden.
+- **Produktkatalog:** Veröffentlichte, angekündigte und Produkte ohne bekannten Termin sind nach MTGJSON-Datum gekennzeichnet und filterbar. Veröffentlichte Produkte stehen zuerst; angekündigte Produkte erhalten einen Importhinweis.
+- **Installation:** Wie bisher alle Dateien aus dem ZIP in GitHub Pages ersetzen. Asset-Version 51; Service-Worker-Cache mtg-shell-v51. Keine Datenmigration, kein Wechsel der Google-Sheets-Datei und keine Änderung an bestehenden privaten Daten.
+
+**Prüfung:** Alle Skripte syntaktisch geprüft. 13 lokale Funktions-/Rendering-Prüfungen sowie die simulierten Google-Sheets-Schreib- und Produktimportprüfungen erfolgreich. Neue Prüfungen für Freigabedatum (inkl. ungültiger Daten), Filterung, Meldungstimer und konsolidierten Scan-Ablauf. Der echte PC-/Mobil-Browsertest und der angemeldete Google-Sheets-Test stehen nach Bereitstellung der Version 5.1 aus.
+
+---
+
 # MTG Collection Manager 5.0
 
 ## Installation auf GitHub Pages
