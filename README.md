@@ -1,3 +1,6 @@
+# Version 4.6
+Gemeinsame Dialoge: X, Escape, feststehende Aktionen und Rückfrage bei geänderten Formularwerten.
+
 # MTG Collection Manager 2.0 – Entwicklungsstand
 Alle Dateien im Stammverzeichnis des GitHub-Pages-Repositories MTG ersetzen. Google OAuth Client-ID bleibt im Browser gespeichert. Google verbinden und Live-Bestand laden. Bei altem Cache Website-Daten/Service Worker aktualisieren.
 Neu: Dashboard, Sortierung, Bestandsänderung mit Rücklesen, lokale Deckspeicherung, Textimport/-export, Manakurve, manueller Spieltest mit Bibliothek, Hand, Spielfeld, Friedhof und Lebenspunkten. Empfehlung lädt aktuellen Bestand vor Berechnung. Kartenbilder weiterhin über Scryfall; keine garantierte deutsche Kurzbeschreibung. Keine Änderung der zentralen Datenbank beim Erstellen dieses Pakets.
