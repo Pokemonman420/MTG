@@ -9,3 +9,5 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}header{position:sticky;top
 
 .ability{white-space:pre-line} [id^="detail"][hidden]{display:none!important}
 .list4{grid-template-columns:1fr!important}.list4 article .card-art{max-width:110px}article[hidden]{display:none!important}dialog{background:#202631;color:#eee;border:1px solid #bca26a;border-radius:12px;width:min(92vw,540px);max-height:85vh;overflow:auto}dialog::backdrop{background:#000a}dialog input,dialog select{width:100%;margin:8px 0}dialog img{max-width:220px}#game .grid{background:#23352e;padding:10px;border-radius:10px}#status{overflow-wrap:anywhere} 
+
+#collectionFilters42{margin:20px 0 6px;color:#e4c68e;font-size:17px} #edition4{max-width:100%;min-width:0} #collectionFilters42 + .tools{margin-top:6px}

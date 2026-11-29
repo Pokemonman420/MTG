@@ -20,3 +20,6 @@ Upgrade auf 3.3, keine neue API oder dauerhafte Anmeldung. Neue Sammlungssicht, 
 
 ## 4.1 Produkte
 MTGJSON DeckList und Deckdateien; alternativ lokale MTGJSON-JSON-Datei. Scryfall prüft Druckvarianten. Neue zentrale Tabelle Produkte wird erst beim Import angelegt. Produktimport ist ein gemeinsamer Sheets-Batch. Reservierungskennzeichen wird gespeichert, aber nicht global erzwungen. Unbekannte Foil-Angaben bleiben ungeklärt; Zubehör ist Freitext, Tokens nur bei vorhandener Liste. Originaldeck wird als Entwurf geöffnet. Mehrfachkauf legt ein Deck als Vorlage an. Keine Live-API-Tests in der Entwicklungsumgebung (Netzwerk nicht verfügbar).
+
+## 4.2
+Sammlung: Überschrift Filter und Sortierung, eindeutige Filterbezeichnungen, Editionslangnamen mit Code in Filter und Kartenansicht, Suche nach Langnamen. Bekannte deutsche Namen lokal, weitere Namen aus dem öffentlichen Scryfall-Setkatalog (meist Englisch), unbekannte Codes bleiben sichtbar. Keine Änderung der Datenbank.
