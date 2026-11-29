@@ -23,3 +23,6 @@ MTGJSON DeckList und Deckdateien; alternativ lokale MTGJSON-JSON-Datei. Scryfall
 
 ## 4.2
 Sammlung: Überschrift Filter und Sortierung, eindeutige Filterbezeichnungen, Editionslangnamen mit Code in Filter und Kartenansicht, Suche nach Langnamen. Bekannte deutsche Namen lokal, weitere Namen aus dem öffentlichen Scryfall-Setkatalog (meist Englisch), unbekannte Codes bleiben sichtbar. Keine Änderung der Datenbank.
+
+## 4.3
+Basisländer (inkl. Wastes) virtuell unbegrenzt; keine Änderung der Sammlung. Konservative Manabasis: nur eindeutig vorteilhafte, ungetappt verfügbare Mehrfarbenländer ohne erkannte Zusatzkosten automatisch. Keine vollständige Regelanalyse.
