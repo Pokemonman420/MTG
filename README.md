@@ -11,3 +11,6 @@ Hamburger-Menü, mobiles Layout, Sammelerfassung mit mehreren Fotos und manuell 
 
 ## 3.2 – Geführte Fotoerfassung
 ChatGPT-Prompt und Öffnen von ChatGPT in einem Schritt; Fotos müssen dort separat hochgeladen werden. Antwort in Schritt 2 einfügen, Druckvarianten prüfen und in Schritt 3 bestätigen. Lokale Raster-OCR bleibt optional und experimentell. Keine direkte ChatGPT-Bilderkennung in der App, keine neuen Zugangsdaten. Mehrere Fotos können nacheinander hinzugefügt werden.
+
+## 3.3
+Preis/Bild-Details sind per erneutem Klick einklappbar; geladene Details bleiben bis zum Neurendern zwischengespeichert. Englischer Oracle-Regeltext statt deutscher Fähigkeitserklärungen, mit beiden Kartenseiten. Cache-Version aktualisiert. Kein Live-Browsertest.
