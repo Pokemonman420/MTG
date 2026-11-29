@@ -38,3 +38,6 @@ Dauerhafte Filterbeschriftungen, responsive Filteranordnung, Filter zurücksetze
 
 ## 4.7
 Zentrale Deckübersicht mit Synchronisierung nach Anmeldung und Produktimport. Fehlende Produktdecks lassen sich ohne erneute Bestandsbuchung anlegen. Lokale Entwürfe können geöffnet und über „Deck in Drive speichern“ übertragen werden. Keine automatische Überschreibung lokaler Entwürfe. Live-Schreibtest ausstehend.
+
+## Version 4.8
+Gruppierte deutsche Navigation, fixierter Kopf, mobile Schnellnavigation, getrennte Deckbibliothek und Editor mit fünf Registerkarten, geführte Erstellung, Kartengruppen und Kontextaktionen. Bestehende Google-Sheets-Anbindung bleibt unverändert. Browser-Testversuche wurden durch die Browser-Richtlinie (ERR_BLOCKED_BY_ADMINISTRATOR) blockiert; keine Live-Schreibtests. JavaScript-Syntax geprüft. Vor produktiver Nutzung Deckaktionen und Layout auf PC und Mobilgerät prüfen.
